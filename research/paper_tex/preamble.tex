@@ -1,0 +1,47 @@
+% Preamble added to pandoc's default LaTeX template (xelatex / tectonic).
+\usepackage{fontspec}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic]
+\setmonofont{Menlo}[Scale=0.85]
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{257DE0}
+\definecolor{warm}{HTML}{F47230}
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{666666}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{}{0pt}{}[\vspace{2pt}{\color{accent}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ink2}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\usepackage{caption}
+\captionsetup{labelformat=empty, font={small,sf}, justification=raggedright, singlelinecheck=false, skip=6pt}
+\usepackage{tikz}
+\input{diagrams/styles.tex}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{emailbox}{enhanced, breakable, colback=accent!4, colframe=accent!4, borderline west={2pt}{0pt}{accent},
+  arc=0pt, outer arc=0pt, left=10pt, right=8pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
+  fontupper=\small}
+\newtcolorbox{absbox}{enhanced, breakable, colback=ink!3, colframe=ink!3, arc=2pt, left=12pt, right=12pt, top=8pt, bottom=8pt}
+\usepackage{fvextra}
+\usepackage{xurl}
+\AtBeginEnvironment{longtable}{\small\renewcommand{\arraystretch}{1.25}}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink2}Cold email for AlexGPT}
+\fancyhead[R]{\sffamily\footnotesize\color{ink2}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\footnotesize\color{ink2}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\DeclareRobustCommand{\citeref}[1]{\hyperlink{ref-#1}{\textcolor{accent}{[#1]}}}
+\newcommand{\refitem}[1]{\hypertarget{ref-#1}{}\makebox[2.4em][l]{[#1]}}
+\newenvironment{refs}{\small\raggedright\setlength{\parindent}{-2.4em}\setlength{\leftskip}{2.4em}\setlength{\parskip}{3pt}}{\par}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{tocdepth}{1}
+\usepackage{pifont,newunicodechar}
+\newunicodechar{✓}{\textcolor{accent!80!black}{\ding{51}}}
+\newunicodechar{✗}{\textcolor{warm}{\ding{55}}}

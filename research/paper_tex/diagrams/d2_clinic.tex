@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[box] (b1) at (2.0,0)     {Directory: clinic LLC, Lviv, 2 centres, 50 staff, recipient is the director};
+  \node[box] (b2) at (2.0,-1.25) {Site: booking via the call centre and an ``I want to see a doctor'' button};
+  \node[box] (b3) at (2.0,-2.5)  {Hours include Sunday, 11--16};
+  \node[box] (b4) at (2.0,-3.75) {Many departments, from gynaecology to cosmetology};
+  \node[dec] (c1) at (7.55,0)     {Offer = clinic niche: answer within a minute, book free slots \hfill{\textcolor{accent}{\textbf{R15}}}};
+  \node[dec] (c2) at (7.55,-1.25) {For a director, a company topic: their own booking route \hfill{\textcolor{accent}{\textbf{R14}}}};
+  \node[dec] (c3) at (7.55,-2.5)  {Open question: requests when the call centre is closed \hfill{\textcolor{accent}{\textbf{R16}}}};
+  \node[dec] (c4) at (7.55,-3.75) {Follow-up angle: routing patients to the right department \hfill{\textcolor{accent}{\textbf{R22}}}};
+  \node[dec] (c5) at (7.55,-5.0)  {Hard questions go to an administrator; no promise of automation \hfill{\textcolor{accent}{\textbf{R15 R17}}}};
+  \node[mail] (f1) at (13.35,-1.25) {\textbf{Email 1}, day 0\\68 words, no link};
+  \node[mail] (f2) at (13.35,-4.375) {\textbf{Email 2}, day 3\\51 words, one link};
+  \node[mail] (f3) at (13.35,-6.15) {\textbf{Email 3}, day 8\\30 words, closes and asks};
+  \draw[arr] (b1.east) -- (c2.west);
+  \draw[arr] (b2) -- (c2);
+  \draw[arr] (b3) -- (c3);
+  \draw[arr] (b4) -- (c4);
+  \foreach \d in {c1,c2,c3} \draw[arr] (\d.east) -- (f1.west);
+  \foreach \d in {c4,c5} \draw[arr] (\d.east) -- (f2.west);
+  \draw[arr] (f1) -- (f2); \draw[arr] (f2) -- (f3);
+  \begin{scope}[on background layer]
+    \node[grp, fit=(b1)(b4)] (g1) {}; \node[grplabel] at (g1.north west) {INPUTS};
+    \node[grp, fit=(c1)(c5)] (g2) {}; \node[grplabel] at (g2.north west) {DECISIONS (§2 RULE)};
+    \node[grp, fit=(f1)(f3)] (g3) {}; \node[grplabel] at (g3.north west) {EMAILS};
+  \end{scope}
+\end{tikzpicture}
+\caption{Diagram D2. Private clinic, Oxford Medical (record 10508).}
+\end{figure}

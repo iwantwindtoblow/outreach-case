@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.93cm,y=1cm, n/.style={box=2.55cm, minimum height=13mm}]
+  \node[n] (a) at (0,0)      {\textbf{Drafts and sends}\\prompt v$N$};
+  \node[n] (b) at (3.4,0.9)  {\textbf{Events}\\bounces, replies, ref visits, bookings};
+  \node[n, draw=warm, fill=warm!8] (r) at (3.4,-0.9) {\textbf{Reviewer}\\edits and reject reasons};
+  \node[n, draw=warm, fill=warm!8] (c) at (6.8,0) {\textbf{Weekly review}\\read every reply, tag reasons};
+  \node[diamond, draw=accent, fill=accent!6, aspect=1.6, inner sep=1pt, align=center, font=\footnotesize\sffamily, text width=2.2cm]
+       (d) at (10.3,0) {Change one thing across the pool};
+  \node[n, draw=accent, fill=accent!6] (e) at (13.7,0) {\textbf{Eval loop}\\synthetic recipients, Opus judge};
+  \node[n] (f) at (13.7,-2.4) {\textbf{Prompt v$N{+}1$}\\made active};
+  \node[n] (g) at (6.8,2.3) {\textbf{Segment decisions}\\stop, expand, rewrite offer};
+  \draw[arr] (a) -- (b); \draw[arr] (a) -- (r);
+  \draw[arr] (b) -- (c); \draw[arr] (r) -- (c);
+  \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+  \draw[arr] (e) -- node[lab, right] {passes} (f);
+  \draw[arr] (f.west) -| (a.south);
+  \draw[arr] (c) -- (g);
+\end{tikzpicture}
+\caption{Diagram D5. The improvement loop: one change at a time, checked in the eval loop before it goes live.}
+\end{figure}

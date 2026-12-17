@@ -1,0 +1,23 @@
+# secrets
+.env
+**/secrets/
+# local data: company contacts, run outputs, databases
+data/
+**/data/
+*.db
+*.db-*
+*.sqlite
+# local-only showcase material
+showcase/
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.DS_Store
+# compiled Swift tools
+scrape/tools/click
+scrape/tools/ocr
+scrape/tools/scroll

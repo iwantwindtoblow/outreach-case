@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;background:#f6f6f4;color:#151515}
+header{position:sticky;top:0;z-index:5;background:#151515;color:#eee;padding:10px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header a{color:#fff}
+header input{width:140px}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid #e2e2dd;border-radius:10px;padding:16px 18px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}
+.passed,.approved{background:#dff3e2}
+.failed,.rejected{background:#fde2e0}
+.blocked,.error,.gated_out{background:#f3e8d4}
+.sent{background:#dbe8fb}
+.pending{background:#eee}
+textarea{width:100%;font:inherit;font-size:14px;line-height:1.5;padding:8px;border:1px solid #ccc;border-radius:6px}
+input,select{font:inherit;padding:5px 7px;border:1px solid #ccc;border-radius:6px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}
+button.go{background:#151515;color:#fff;border-color:#151515}
+button.no{color:#a11}
+small,.muted{color:#777}
+details summary{cursor:pointer;color:#444;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+td,th{border-bottom:1px solid #eee;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#fafafa}
+.num{text-align:right}
+.hist li{margin:3px 0}
+.msg{position:fixed;bottom:16px;right:16px;background:#151515;color:#fff;padding:10px 14px;border-radius:8px;display:none}
+.filters a{margin-right:10px}
+.live{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:12px 14px;border-radius:8px;background:#eef5ee;border:1px solid #bcd9bf}
+.live a{font:600 15px ui-monospace,Menlo,monospace;word-break:break-all}
+.live .lbl{font-weight:600}
+:target{outline:3px solid #2b6;outline-offset:2px}

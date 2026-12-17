@@ -1,0 +1,36 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1cm, stp/.style={box=2.55cm, minimum height=15mm}, llm/.style={stp, draw=accent, fill=accent!6},
+                    human/.style={stp, draw=warm, fill=warm!8}]
+  % row A, left to right
+  \node[store] (s0) at (0,0) {Supabase\\directory, clusters, site signals};
+  \node[stp] (s1) at (3.15,0) {\textbf{1 Select, filter}\\code: R1--R4};
+  \node[stp] (s2) at (6.3,0)  {\textbf{2 Verify address}\\syntax and MX};
+  \node[llm]  (s3) at (9.45,0) {\textbf{3 Fact sheet}\\Haiku: facts with source quotes};
+  \node[llm]  (s4) at (12.6,0) {\textbf{4 Write sequence}\\Sonnet: 3 emails, cached rules};
+  % row B, right to left
+  \node[stp]  (s5) at (12.6,-2.6) {\textbf{5 Validate}\\code checks, then Haiku on tone};
+  \node[human] (s6) at (9.45,-2.6) {\textbf{6 Review}\\Telegram: approve (to queue), edit, reject};
+  \node[stp]  (s7) at (6.3,-2.6)  {\textbf{7 Queue}\\Cron: daily cap, workdays};
+  \node[stp]  (s8) at (3.15,-2.6) {\textbf{8 Send}\\Gmail API; phase 1: drafts};
+  \node[stp]  (s9) at (0,-2.6)    {\textbf{9 Watch inbox}\\reply, bounce, auto-reply: stop sequence};
+  % row C
+  \node[llm]   (s10) at (0,-5.2) {\textbf{10 Classify reply}\\Haiku, then a person};
+  \node[store, text width=2.8cm] (log) at (6.3,-5.2) {outreach.events\\messages, recipients};
+  % edges
+  \draw[arr] (s0) -- (s1); \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4);
+  \draw[arr] ([xshift=-5mm]s4.south) -- ([xshift=-5mm]s5.north);
+  \draw[arr] ([xshift=5mm]s5.north) -- node[lab, right=1pt] {fails} ([xshift=5mm]s4.south);
+  \draw[arr] (s5) -- (s6);
+  \draw[arr] (s6) -- (s7);
+  \draw[arr] (s7) -- (s8); \draw[arr] (s8) -- (s9); \draw[arr] (s9) -- (s10);
+  \draw[arr] (s6.south) |- node[lab, pos=0.25, right] {reject + reason} (log.east);
+  \draw[arr] (s8.south) -- ++(0,-1.05) -| (log.north);
+  \draw[arr] (s10) -- (log.west);
+  % legend
+  \node[box=1.7cm, minimum height=5mm, anchor=west] (lg1) at (8.2,-6.35) {code};
+  \node[box=1.7cm, minimum height=5mm, draw=accent, fill=accent!6, right=2mm of lg1] (lg2) {model step};
+  \node[box=1.7cm, minimum height=5mm, draw=warm, fill=warm!8, right=2mm of lg2] (lg3) {person};
+\end{tikzpicture}
+\caption{Diagram D4. The outreach pipeline. No model can send email; every draft passes a person (step 6). In phase 1, step 8 only writes Gmail drafts.}
+\end{figure}

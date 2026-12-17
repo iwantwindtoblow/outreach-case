@@ -1,0 +1,15 @@
+[project]
+name = "outreach"
+version = "0.1.0"
+description = "Personal outreach emails with a live demo, built from a simulated customer's walk through each business's website"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "B", "I"]
+ignore = ["E501"]  # embedded page scripts, styles, regexes and prompt text read better unbroken
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

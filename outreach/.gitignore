@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+# prospects, runs, the local database: business data, never committed
+data/
+
+# Gmail OAuth client and sign-in
+secrets/

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot 20: outreach ceiling review</title>
+<style>
+  :root { --ink:#1d2330; --ink2:#5b6475; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff; --accent:#257de0; --pass:#0f8a5f; --fail:#c2412d; --warn:#a86b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:24px; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .tabs button { border:0; background:none; padding:6px 10px; font:inherit; color:var(--ink2); cursor:pointer; border-radius:6px; }
+  .tabs button.on { background:#e8f1fc; color:var(--accent); font-weight:600; }
+  .progress { margin-left:auto; color:var(--ink2); font-size:13px; }
+  main { display:grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 53px); }
+  nav { border-right:1px solid var(--line); background:var(--card); overflow-y:auto; max-height: calc(100vh - 53px); position:sticky; top:53px; }
+  nav .item { padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; display:flex; gap:10px; align-items:flex-start; }
+  nav .item:hover { background:#f2f5f9; }
+  nav .item.on { background:#e8f1fc; }
+  nav .n { color:var(--ink2); font-size:12px; width:18px; flex:none; padding-top:2px; }
+  nav .t { font-weight:500; font-size:13px; }
+  nav .s { color:var(--ink2); font-size:12px; }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; margin-top:6px; background:#d3d8e0; }
+  .dot.pass { background:var(--pass); } .dot.fail { background:var(--fail); }
+  section.view { padding:20px 28px 60px; max-width: 1000px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:10px; background:#eef0f4; color:var(--ink2); }
+  .chip.warn { background:#fff3dc; color:var(--warn); }
+  .chip.go { background:#e3f5ec; color:var(--pass); }
+  h2 { font-size:20px; margin:0; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink2); margin:22px 0 8px; }
+  a { color:var(--accent); }
+  .mail { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .mail .subj { font-size:18px; padding:16px 20px 6px; }
+  .mail .hdr { display:flex; gap:12px; padding:6px 20px 12px; border-bottom:1px solid var(--line); align-items:center; }
+  .avatar { width:36px; height:36px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; }
+  .hdr .from b { font-weight:600; } .hdr .from span, .hdr .to { color:var(--ink2); font-size:12px; }
+  .mail .body { padding:16px 20px 20px; white-space:pre-wrap; font-size:14.5px; line-height:1.6; }
+  details { margin-top:8px; } summary { cursor:pointer; color:var(--ink2); font-size:13px; }
+  details .gloss { white-space:pre-wrap; color:var(--ink2); padding:8px 0 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .box p { margin:4px 0; } .box .k { color:var(--ink2); font-size:12px; }
+  .fact { padding:8px 0; border-bottom:1px dashed var(--line); } .fact:last-child { border:0; }
+  .q { font-family: Menlo, monospace; font-size:12.5px; background:#f4f6f9; padding:2px 6px; border-radius:4px; }
+  .ok { color:var(--pass); font-weight:600; } .bad { color:var(--fail); font-weight:600; }
+  .grade { position:sticky; bottom:0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:22px; box-shadow:0 -2px 8px rgba(0,0,0,.04); }
+  .grade .row { display:flex; gap:10px; align-items:center; }
+  .grade button { font:inherit; padding:7px 16px; border-radius:7px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .grade button.p.on { background:var(--pass); color:#fff; border-color:var(--pass); }
+  .grade button.f.on { background:var(--fail); color:#fff; border-color:var(--fail); }
+  .grade button.save { margin-left:auto; background:var(--accent); color:#fff; border-color:var(--accent); }
+  .grade textarea { width:100%; min-height:70px; margin-top:10px; font:inherit; padding:8px; border:1px solid var(--line); border-radius:7px; }
+  .saved { color:var(--ink2); font-size:12px; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; background:var(--card); }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child, td.l, th.l { text-align:left; white-space:normal; }
+  thead th { color:var(--ink2); font-weight:600; position:sticky; top:53px; background:var(--card); }
+  tr.sum td { font-weight:600; background:#f6f8fb; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .card .v { font-size:22px; font-weight:600; } .card .l { color:var(--ink2); font-size:12px; }
+  ul.notes { color:var(--ink2); padding-left:18px; } ul.notes li { margin:3px 0; }
+  .costs { grid-column: 1 / -1; padding:20px 28px 60px; max-width:1200px; }
+  .vt { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-left:8px; vertical-align:middle; }
+  .vt button { border:0; background:#fff; padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; color:var(--ink2); }
+  .vt button.on { background:var(--accent); color:#fff; }
+  .gap { padding:10px 0; border-bottom:1px dashed var(--line); } .gap:last-child { border:0; }
+  .gap .imp { color:var(--ink2); font-size:13px; }
+  .flag { background:#fff3dc; color:var(--warn); border-radius:8px; padding:8px 12px; margin:6px 0; }
+  ol.sc { margin:4px 0; padding-left:20px; } ol.sc li { margin:4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pilot 20 · ceiling review</h1>
+  <div class="tabs"><button id="tabP" class="on">Prospects</button><button id="tabC">Costs</button></div>
+  <div class="progress" id="progress"></div>
+</header>
+<main id="main"></main>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DATA = [], COSTS = null, GRADES = {}, cur = 0, tab = "P", ver = "v3";
+const gk = (id, v = ver) => `${id}:${v}`;
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const fmt$ = v => "$" + (v < 0.01 ? v.toFixed(4) : v.toFixed(3));
+const fmtN = v => v == null ? "–" : Number(v).toLocaleString("en-US");
+
+async function load() {
+  [DATA, COSTS, GRADES] = await Promise.all(["/api/data", "/api/costs", "/api/grades"].map(u => fetch(u).then(r => r.json())));
+  const f = DATA.findIndex(d => d.v3); if (f >= 0) cur = f;
+  render();
+}
+function progress() {
+  const g = Object.entries(GRADES).filter(([k]) => k.endsWith(":" + ver)).map(([, v]) => v); const p = g.filter(x => x.grade === "pass").length, f = g.filter(x => x.grade === "fail").length;
+  $("#progress").textContent = `${ver}: ${g.length}/${DATA.length} graded · ${p} pass · ${f} fail`;
+}
+function render() { progress(); tab === "P" ? renderP() : renderC(); }
+const vtog = () => `<span class="vt"><button data-v="v1" class="${ver==="v1"?"on":""}">v1</button><button data-v="v2" class="${ver==="v2"?"on":""}">v2</button><button data-v="v3" class="${ver==="v3"?"on":""}">v3 agent</button></span>`;
+function bindV() { document.querySelectorAll(".vt button").forEach(b => b.onclick = () => { ver = b.dataset.v; render(); }); }
+
+function renderP() {
+  const it = DATA[cur], g = GRADES[gk(it.bd_id)] || {};
+  const nav = DATA.map((d, i) => {
+    const gg = GRADES[gk(d.bd_id)]; return `<div class="item ${i===cur?"on":""}" data-i="${i}"><span class="n">${i+1}</span>
+      <div style="flex:1"><div class="t">${esc(d.name)}${d.v3 ? ' <span class="chip go" style="font-size:10px;padding:0 5px">v3</span>' : ""}</div><div class="s">${esc(d.niche)}</div></div>
+      <span class="dot ${gg ? gg.grade : ""}"></span></div>`; }).join("");
+  const facts = it.specifics.map((s, k) => { const gr = it.grounding[k]; return `<div class="fact"><div>${esc(s.fact)}</div>
+      <div><span class="q">${esc(s.quote)}</span> ${gr.found ? '<span class="ok">✓ found</span>' : '<span class="bad">✗ not found</span>'}</div>
+      <div class="s"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div></div>`; }).join("");
+  const initials = "A";
+  const v1body = () => `    <div class="mail">
+      <div class="subj">${esc(it.email.subject)}</div>
+      <div class="hdr"><div class="avatar">${initials}</div>
+        <div><div class="from"><b>{відправник} · AlexGPT</b> <span>&lt;sending domain to be decided&gt;</span></div>
+        <div class="to">to ${esc(it.email.to)} &lt;${esc(it.to_email_masked)}&gt;</div></div></div>
+      <div class="body">${esc(it.email.body_uk)}</div>
+    </div>
+    <details><summary>English gloss</summary><div class="gloss">${esc(it.email.gloss_en)}</div></details>
+    <h3>Why this offer</h3>
+    <div class="grid2">
+      <div class="box"><p class="k">Gate</p><p>${esc(it.gate.reason)}</p>
+        <p class="k">What a visitor wants</p><p>${esc(it.observations.visitor_wants)}</p>
+        <p class="k">How they can act today</p><p>${esc(it.observations.act_today)}</p>
+        <p class="k">When nobody answers</p><p>${esc(it.observations.nobody_answers)}</p></div>
+      <div class="box"><p class="k">What our bot would do on their site</p><p>${esc(it.offer.what_bot_does)}</p>
+        <p class="k">Time / money saved</p><p>${esc(it.offer.savings)}</p>
+        <p class="k">Assumptions</p><p>${it.offer.assumptions.map(esc).join("<br>")}</p></div>
+    </div>
+    <h3>Facts with verbatim quotes</h3><div class="box">${facts}</div>
+    <h3>Self-check</h3><div class="box">${esc(it.self_check)}</div>
+    <h3>Pages read</h3><div class="box">${it.pages.map(u => `<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`).join("")}</div>
+`;
+  $("#main").innerHTML = `<nav>${nav}</nav><section class="view">
+    <h2>${esc(it.name)} ${vtog()}</h2>
+    <div class="meta"><span class="chip">${esc(it.niche)}</span><span class="chip">cluster ${it.km}</span>
+      <span class="chip ${/borderline|low/i.test(it.gate.verdict) ? "warn" : "go"}">gate: ${esc(it.gate.verdict)}</span>
+      ${it.homepage_only ? '<span class="chip warn">homepage only</span>' : `<span class="chip">${it.pages.length} pages read</span>`}
+      ${it.no_name ? '<span class="chip warn">no director name</span>' : ""}
+      <a class="chip" href="${esc(it.site)}" target="_blank" rel="noopener">${esc(it.site)}</a></div>
+    ${ver === "v1" ? v1body() : ver === "v2" ? v2body(it) : v3body(it)}
+    <div class="grade"><div class="row"><b>Your grade</b>
+      <button class="p ${g.grade==="pass"?"on":""}" data-g="pass">Pass</button>
+      <button class="f ${g.grade==="fail"?"on":""}" data-g="fail">Fail</button>
+      <span class="saved" id="saved">${g.at ? "saved " + esc(g.at) : "not graded yet"}</span>
+      <button class="save" id="save">Save</button></div>
+      <textarea id="comment" placeholder="One line: why it passes or fails (this becomes the rubric)">${esc(g.comment || "")}</textarea></div>
+  </section>`;
+  bindV();
+  document.querySelectorAll("nav .item").forEach(el => el.onclick = () => { cur = +el.dataset.i; renderP(); window.scrollTo(0,0); });
+  let pick = g.grade || null;
+  document.querySelectorAll(".grade button[data-g]").forEach(b => b.onclick = () => {
+    pick = b.dataset.g; document.querySelectorAll(".grade button[data-g]").forEach(x => x.classList.toggle("on", x === b)); });
+  $("#save").onclick = async () => {
+    if (!pick) { $("#saved").textContent = "pick Pass or Fail first"; return; }
+    const r = await fetch("/api/grade", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({bd_id: it.bd_id, version: ver, grade: pick, comment: $("#comment").value})}).then(r => r.json());
+    GRADES[gk(it.bd_id)] = r.saved; progress(); $("#saved").textContent = "saved " + r.saved.at;
+    document.querySelector(`nav .item[data-i="${cur}"] .dot`).className = "dot " + pick;
+  };
+}
+
+function v3body(it) {
+  const v = it.v3; if (!v) return '<div class="box">No v3 run for this prospect. v3 ran on 5 prospects; pick one with a ● v3 dot.</div>';
+  if (v.error) return `<div class="flag">⚠ Run failed: ${esc(v.error)}</div>`;
+  const sc = v.scout;
+  if (sc.status !== "ok") return `<div class="flag">⚠ Scout status: ${esc(sc.status)} ${esc(sc.reason || (sc.gate ? sc.gate.reason : ""))}</div>`;
+  const fin = v.final, em = fin.email, J = fin.judge;
+  const chips = `<span class="chip">${fin.code.words} words · ${fin.code.bolds} bold</span><span class="chip">${v.attempts.length} attempt(s), final tier ${esc(fin.tier)}</span>
+    ${fin.pass ? '<span class="chip go">judge + code: pass</span>' : '<span class="chip warn">needs a human: did not pass</span>'}
+    <span class="chip">${sc.pages_fetched} pages fetched</span><span class="chip">niche: ${esc(sc.gate.niche)}</span><span class="chip">cost ${fmt$(v.cost_total)}</span>`;
+  const goals = sc.goals.map(g => `<div class="gap"><div><b>${esc(g.goal)}</b> <span class="chip ${g.outcome === "success" ? "go" : "warn"}">${esc(g.outcome)}</span></div>
+    <div class="s">success test: ${esc(g.success_test)}${g.reason ? " · " + esc(g.reason) : ""}</div>
+    <ol class="sc">${g.trace.map(t => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title || t.url)}</a> → <b>${esc(t.decision)}</b>${t.clicked ? ` (clicked “${esc(t.clicked)}”)` : ""}<div class="s">${esc(t.found_or_reason)}</div></li>`).join("")}</ol></div>`).join("");
+  const audits = sc.audits.map(a => `<div class="gap"><div><b>${esc(a.page_kind)}</b> <a class="s" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url)}</a></div>
+    ${a.issues.map(i => `<div>• ${esc(i.issue)} <span class="s">(${esc(i.where)})</span> ${i.evidence_excerpt ? `<span class="q">${esc(i.evidence_excerpt)}</span> ${i.verified ? '<span class="ok">✓ on page</span>' : '<span class="bad">✗ not verbatim</span>'}` : '<span class="s">[absence]</span>'}<div class="s">${esc(i.why_it_matters)}</div></div>`).join("")}
+    ${a.works_well.length ? `<div class="s">works well: ${a.works_well.map(esc).join("; ")}</div>` : ""}</div>`).join("");
+  const S = v.synthesis, m = S.mockup;
+  const top = S.top_issues.map(t => `<div class="gap"><div><b>${esc(t.issue)}</b></div><div>${esc(t.why_its_a_gap)}</div><div class="imp">Cost to them: ${esc(t.consequence)}</div>
+    ${t.evidence.map(e => `<div class="s">${esc(e.from)}: <span class="q">${esc(e.excerpt)}</span> <a href="${esc(e.url)}" target="_blank" rel="noopener">source</a></div>`).join("")}</div>`).join("");
+  const crit = J.criteria.map(c => `<tr><td class="l">${esc(c.id)}</td><td class="l">${c.pass ? '<span class="ok">pass</span>' : '<span class="bad">fail</span>'}</td><td class="l">${esc(c.note)}</td></tr>`).join("");
+  const att = v.attempts.map(a => `<div>attempt ${a.attempt + 1} (${esc(a.tier)}): ${a.pass ? '<span class="ok">pass</span>' : '<span class="bad">fail</span>'} ${a.code.fails.length ? "· code: " + esc(a.code.fails.join("; ")) : ""}${!a.judge.overall_pass ? "<div class='s'>judge: " + esc(a.judge.feedback) + "</div>" : ""}</div>`).join("");
+  const order = ["gate","goals","navigator","page_audit","synthesis","writer","judge"];
+  const rows = [...v.costs].sort((a,b) => order.indexOf(a.stage) - order.indexOf(b.stage)).map(c => `<tr><td class="l">${esc(c.stage)}</td><td class="l">${c.models.map(esc).join(", ")}</td><td>${c.calls}</td><td>${fmtN(c.input)}</td><td>${fmtN(c.cache_read)}</td><td>${fmtN(c.cache_write)}</td><td>${fmtN(c.output)}</td><td>${fmt$(c.cost_usd)}</td><td>${c.secs.toFixed(0)}s</td></tr>`).join("");
+  const calc = `<table><thead><tr><th class="l">Input</th><th class="l">Default</th><th class="l">Source</th></tr></thead><tbody>${m.calculator_inputs.map(c => `<tr><td class="l">${esc(c.name)}</td><td class="l">${esc(c.default)}</td><td class="l">${esc(c.source)}</td></tr>`).join("")}</tbody></table>`;
+  return `<div class="meta">${chips}</div>
+    <div class="mail"><div class="subj">${esc(em.subject)}</div>
+      <div class="hdr"><div class="avatar">A</div><div><div class="from"><b>{відправник} · AlexGPT</b> <span>&lt;sending domain to be decided&gt;</span></div>
+      <div class="to">to ${esc(it.head || "—")} &lt;${esc(it.to_email_masked)}&gt;</div></div></div>
+      <div class="body">${md(em.body)}</div></div>
+    <details><summary>English gloss</summary><div class="gloss">${md(em.gloss_en)}</div></details>
+    <h3>Judge verdict (final attempt)</h3><div class="box"><table><tbody>${crit}</tbody></table><p class="s" style="margin-top:8px">${esc(J.feedback)}</p></div>
+    <h3>Attempts</h3><div class="box">${att}</div>
+    <h3>Synthesis (internal)</h3><div class="box"><p>${esc(S.judgement)}</p><p class="k">Angle</p><p>${esc(S.angle)}${S.weak_fit ? ' <span class="chip warn">weak fit</span>' : ""}</p></div>
+    <h3>Top issues with evidence</h3><div class="box">${top}</div>
+    <h3>Customer goals and paths</h3><div class="box">${goals}</div>
+    <h3>Issues found on each page</h3><div class="box">${audits}</div>
+    <h3>Mockup plan</h3><div class="box"><p class="k">Demo chat scenes</p><ol class="sc">${m.chat_scenes.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="k">Savings calculator inputs</p>${calc}<p class="k" style="margin-top:10px">Assets</p><ul class="notes">${m.assets.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <h3>Real tokens and cost per stage (from API usage)</h3><div class="box"><table><thead><tr><th class="l">Stage</th><th class="l">Model (tier)</th><th>Calls</th><th>Input</th><th>Cache read</th><th>Cache write</th><th>Output</th><th>Cost</th><th>Time</th></tr></thead>
+      <tbody>${rows}<tr><td class="l"><b>Total</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td><b>${fmt$(v.cost_total)}</b></td><td>${v.secs.toFixed(0)}s wall</td></tr></tbody></table></div>`;
+}
+
+function v2body(it) {
+  const v = it.v2; if (!v) return '<div class="box">No v2 for this prospect.</div>';
+  const greet = v.greeting ? "" : '<span class="chip warn">no name: neutral greeting</span>';
+  const gaps = v.gaps.map(gp => `<div class="gap"><div><b>${esc(gp.gap)}</b></div><div class="imp">Cost to them: ${esc(gp.impact)}</div>
+     ${gp.evidence.map(ev => { const gr = v.grounding.find(x => x.quote === ev.quote && x.url === ev.url) || {}; return `<div><span class="q">${esc(ev.quote)}</span> ${gr.found ? '<span class="ok">✓ found</span>' : '<span class="bad">✗ not found</span>'} <a class="s" href="${esc(ev.url)}" target="_blank" rel="noopener">source</a></div>`; }).join("")}</div>`).join("");
+  const m = v.mockup;
+  const calc = `<table><thead><tr><th class="l">Input</th><th class="l">Default</th><th class="l">Source</th></tr></thead><tbody>${m.calculator.map(c => `<tr><td class="l">${esc(c.input)}</td><td class="l">${esc(c.default)}</td><td class="l">${esc(c.source)}</td></tr>`).join("")}</tbody></table>`;
+  return `${v.verify_flags.map(f => `<div class="flag">⚠ ${esc(f)}</div>`).join("")}
+    <div class="meta"><span class="chip">${v.word_count} words</span>${greet}<span class="chip">${esc(v.recipient_note)}</span></div>
+    <div class="mail">
+      <div class="subj">${esc(v.email.subject)}</div>
+      <div class="hdr"><div class="avatar">A</div>
+        <div><div class="from"><b>{відправник} · AlexGPT</b> <span>&lt;sending domain to be decided&gt;</span></div>
+        <div class="to">to ${esc(it.head || "—")} &lt;${esc(it.to_email_masked)}&gt;</div></div></div>
+      <div class="body">${md(v.email.body_uk)}</div>
+    </div>
+    <details><summary>English gloss</summary><div class="gloss">${esc(v.email.gloss_en)}</div></details>
+    <h3>Scout judgement (internal, not in the email)</h3><div class="box">${esc(v.judgement)}</div>
+    <h3>Gaps on their site, with evidence</h3><div class="box">${gaps}</div>
+    <h3>Mockup plan (the demo page carries the specifics)</h3>
+    <div class="box"><p class="k">Demo chat scenes</p><ol class="sc">${m.chat_scenes.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="k">Savings calculator inputs</p>${calc}
+      <p class="k" style="margin-top:10px">Assets on the page</p><ul class="notes">${m.assets.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <h3>Self-check</h3><div class="box">${esc(v.self_check)}</div>
+    <h3>Pages read</h3><div class="box">${it.homepage_only ? '<span class="chip warn">homepage only (VPN down, no extra fetch)</span> ' : ""}${it.pages.map(u => `<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`).join("")}</div>
+`;
+}
+
+function renderC() {
+  const C = ver === "v2" && COSTS.v2 ? {...COSTS.v2, pricing: COSTS.pricing} : COSTS, pp = C.per_prospect, H = C.haiku;
+  const v1n = COSTS.per_prospect.avg_usd;
+  const opusPer = pp.avg_usd, haikuPer = H.total.usd;
+  const rows = C.rows.map(r => r.steps.map((s, k) => `<tr>${k===0 ? `<td class="l" rowspan="${r.steps.length}">${esc(r.name)}</td>` : ""}
+      <td class="l">${esc(s.step)}</td><td>${s.secs == null ? "–" : s.secs}</td><td>${fmtN(s.in)}</td><td>${fmtN(s.out)}</td><td>${s.usd ? fmt$(s.usd) : "–"}</td><td class="l">${esc(s.note)}</td></tr>`).join("")
+      + `<tr class="sum"><td class="l" colspan="2">subtotal</td><td>${r.tot_secs}</td><td>${fmtN(r.tot_in)}</td><td>${fmtN(r.tot_out)}</td><td>${fmt$(r.tot_usd)}</td><td></td></tr>`).join("");
+  const hs = H.stages.map(s => `<tr><td class="l">${esc(s.stage)}</td><td class="l">${s.model}</td><td>${fmtN(s.fresh_in)}</td><td>${fmtN(s.cached_in)}</td><td>${fmtN(s.out)}</td><td>${fmt$(s.usd)}</td><td class="l">${esc(s.note)}</td></tr>`).join("");
+  $("#main").innerHTML = `<div class="costs"><h2>Costs ${vtog()}</h2><p class="s" style="color:var(--ink2)">${ver === "v2" ? "v2: judgements + human-copywriting emails + mockup plans, from the pages already fetched." : "v1: first ceiling run."}</p>
+    <div class="cards">
+      <div class="card"><div class="v">${fmt$(C.totals.usd)}</div><div class="l">Opus ceiling, all ${C.n} prospects (batch API: ${fmt$(C.totals.usd_batch)})</div></div>
+      <div class="card"><div class="v">${fmt$(opusPer)}</div><div class="l">Opus per prospect (batch: ${fmt$(pp.avg_usd_batch)})<br>${ver === "v2" ? `v1 was ${fmt$(v1n)} per prospect` : `deep look ${fmt$(pp.deep_avg_usd)} · homepage only ${fmt$(pp.shallow_avg_usd)}`}</div></div>
+      <div class="card"><div class="v">${fmt$(haikuPer)}</div><div class="l">Haiku cascade per prospect, estimate (batch: ${fmt$(H.total.usd_batch)})</div></div>
+      <div class="card"><div class="v">${(opusPer / haikuPer).toFixed(0)}×</div><div class="l">Opus ceiling ÷ Haiku cascade<br>time: ${pp.avg_fetch_secs_per_page != null ? pp.avg_fetch_secs_per_page + "s per page fetched, " : "no fetches in v2, "}${pp.avg_model_secs}s of model work per prospect</div></div>
+    </div>
+    <h3>How these numbers were made</h3><ul class="notes">${C.method.map(m => `<li>${esc(m)}</li>`).join("")}<li>Prices: ${esc(C.pricing.source)}. Opus 5.5 ${esc(C.pricing.opus_5_5)}; Sonnet 5.5 ${esc(C.pricing.sonnet_5_5)}; Haiku 5.5 ${esc(C.pricing.haiku_5_5)}; Batch ${esc(C.pricing.batch)}.</li></ul>
+    <h3>Opus ceiling: per prospect, per step</h3>
+    <table><thead><tr><th class="l">Prospect</th><th class="l">Step</th><th>Secs</th><th>Tokens in</th><th>Tokens out</th><th>USD</th><th class="l">Note</th></tr></thead>
+      <tbody>${rows}<tr class="sum"><td class="l" colspan="3">TOTAL (${C.n})</td><td>${fmtN(C.totals.in)}</td><td>${fmtN(C.totals.out)}</td><td>${fmt$(C.totals.usd)}</td><td></td></tr>
+      <tr class="sum"><td class="l" colspan="3">AVERAGE per prospect</td><td>${fmtN(pp.avg_in)}</td><td>${fmtN(pp.avg_out)}</td><td>${fmt$(pp.avg_usd)}</td><td></td></tr></tbody></table>
+    <h3>Haiku cascade: tokens per prospect (estimate)</h3>
+    <table><thead><tr><th class="l">Stage</th><th class="l">Model</th><th>Fresh in</th><th>Cached in</th><th>Out</th><th>USD</th><th class="l">Note</th></tr></thead>
+      <tbody>${hs}<tr class="sum"><td class="l" colspan="2">TOTAL per prospect</td><td>${fmtN(H.total.fresh_in)}</td><td>${fmtN(H.total.cached_in)}</td><td>${fmtN(H.total.out)}</td><td>${fmt$(H.total.usd)}</td><td></td></tr></tbody></table>
+    <h3>Haiku assumptions</h3><ul class="notes">${Object.entries(H.assumptions).map(([k,v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("")}
+      ${Object.entries(H.measured_inputs || H.measured).map(([k,v]) => `<li>measured ${esc(k)}: ${fmtN(v)} tokens</li>`).join("")}<li><b>${esc(H.caveat)}</b></li></ul>
+  </div>`;
+  bindV();
+}
+$("#tabP").onclick = () => { tab = "P"; $("#tabP").classList.add("on"); $("#tabC").classList.remove("on"); render(); };
+$("#tabC").onclick = () => { tab = "C"; $("#tabC").classList.add("on"); $("#tabP").classList.remove("on"); render(); };
+load();
+</script>
+</body>
+</html>

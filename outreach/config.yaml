@@ -1,0 +1,33 @@
+# Model tiers. Moving a stage to another tier, or a tier to another model, is a one-line change.
+tiers:
+  fast:  {model: claude-haiku-5-5, thinking: disabled, effort: low,    max_tokens: 4000}
+  think: {model: claude-haiku-5-5, thinking: adaptive, effort: medium, max_tokens: 16000}
+  long:  {model: claude-haiku-5-5, thinking: adaptive, effort: low,    max_tokens: 20000}   # demo: long structured output
+
+stages: {gate: fast, goals: think, navigator: fast, page_audit: fast, synthesis: think, writer: think, judge: think, demo: long}
+
+# $ per million tokens: input, output, cache read, cache write
+prices:
+  claude-haiku-5-5: [0.10, 0.50, 0.01, 0.125]
+
+limits:
+  spend_usd_per_run: 3.0
+  pages_per_prospect: 12
+  steps_per_goal: 8
+  page_text_chars: 7000
+  clickables: 90
+  clicks_per_prospect: 10     # real clicks on buttons and drop-downs; never types or submits
+  email_tries: 3              # then the draft is marked failed, for a person to edit
+
+email:
+  from: outreach@example.com     # the Gmail / Google Workspace address you sign in with (python -m outreach gmail auth)
+  daily_cap: 10
+
+site:
+  public: http://127.0.0.1:8040  # demo links: <public>/demo/<token>, served by the review server (python -m outreach review)
+
+source:
+  candidates: data/candidates.json
+
+# Which results are flagged for a person in Telegram: "all", or "failed" (blocked sites and failed emails only).
+forward_to_telegram: all

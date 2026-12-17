@@ -1,0 +1,35 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % rows
+  \foreach \i/\y in {1/0,2/-1.25,3/-2.5,4/-3.75,5/-5.0,6/-6.25} { \coordinate (r\i) at (0,\y); }
+  % inputs
+  \node[box] (a1) at ($(r1)+(2.0,0)$) {Directory: dental LLC, Kyiv (Obolon), opened 2025, 5 staff};
+  \node[box] (a2) at ($(r2)+(2.0,0)$) {Site scan: 3 lead forms, callback widget, no chat or booking system found};
+  \node[box] (a3) at ($(r3)+(2.0,0)$) {Hours in directory: Mon--Fri 09--21};
+  \node[box] (a4) at ($(r4)+(2.0,0)$) {Email: personal address on gmail.com, director's name known};
+  % decisions
+  \node[dec] (d1) at ($(r1)+(7.55,0)$) {Offer = clinic niche: answering, booking, reminders \hfill{\textcolor{accent}{\textbf{R15}}}};
+  \node[dec] (d2) at ($(r2)+(7.55,0)$) {Fact 1: patients book via forms and callback \hfill{\textcolor{accent}{\textbf{R14}}}};
+  \node[dec] (d3) at ($(r3)+(7.55,0)$) {Fact 2: requests after closing, asked as an open question \hfill{\textcolor{accent}{\textbf{R14 R16}}}};
+  \node[dec] (d4) at ($(r4)+(7.55,0)$) {Greet by name; subject of 24 characters with the clinic's name \hfill{\textcolor{accent}{\textbf{R1 R13}}}};
+  \node[dec] (d5) at ($(r5)+(7.55,0)$) {Follow-up angle: reminders raise attendance (Cochrane) \hfill{\textcolor{accent}{\textbf{R22}}}};
+  \node[dec] (d6) at ($(r6)+(7.55,0)$) {Link only in email 2, with the recipient's code \hfill{\textcolor{accent}{\textbf{R23}}}};
+  % emails
+  \node[mail] (e1) at (13.35,-1.875) {\textbf{Email 1}, day 0\\57 words, no link};
+  \node[mail] (e2) at (13.35,-5.625) {\textbf{Email 2}, day 3\\45 words, one link};
+  \node[mail] (e3) at (13.35,-7.4)   {\textbf{Email 3}, day 8\\31 words, closes and asks};
+  % edges
+  \foreach \a/\d in {a1/d1,a2/d2,a3/d3,a4/d4} \draw[arr] (\a) -- (\d);
+  \foreach \d in {d1,d2,d3,d4} \draw[arr] (\d.east) -- (e1.west);
+  \foreach \d in {d5,d6} \draw[arr] (\d.east) -- (e2.west);
+  \draw[arr] (e1) -- (e2); \draw[arr] (e2) -- (e3);
+  % groups
+  \begin{scope}[on background layer]
+    \node[grp, fit=(a1)(a4)] (g1) {}; \node[grplabel] at (g1.north west) {INPUTS};
+    \node[grp, fit=(d1)(d6)] (g2) {}; \node[grplabel] at (g2.north west) {DECISIONS (§2 RULE)};
+    \node[grp, fit=(e1)(e3)] (g3) {}; \node[grplabel] at (g3.north west) {EMAILS};
+  \end{scope}
+\end{tikzpicture}
+\caption{Diagram D1. Dental, VELA DENT (record 13160): from inputs, through decisions tagged with the §2 rule they follow, to the three emails.}
+\end{figure}

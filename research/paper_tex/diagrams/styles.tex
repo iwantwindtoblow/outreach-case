@@ -1,0 +1,19 @@
+% Shared TikZ styles for the paper's diagrams.
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,shapes.geometric,shapes.misc,calc}
+\tikzset{
+  box/.style={draw=accent!55, fill=white, rounded corners=2pt, align=left, font=\footnotesize\sffamily,
+              inner sep=4pt, text width=#1, minimum height=7mm},
+  box/.default=3.9cm,
+  dec/.style={box=#1, draw=accent, fill=accent!6},
+  dec/.default=4.9cm,
+  mail/.style={box=#1, draw=warm, fill=warm!8},
+  mail/.default=3.2cm,
+  store/.style={cylinder, shape border rotate=90, aspect=0.18, draw=accent!70, fill=accent!8, align=center,
+                font=\footnotesize\sffamily, text width=#1, minimum height=10mm},
+  store/.default=2.3cm,
+  arr/.style={-{Stealth[length=2mm]}, draw=ink!55, line width=0.6pt},
+  grp/.style={draw=ink!15, fill=ink!3, rounded corners=4pt, inner sep=5pt},
+  grplabel/.style={font=\scriptsize\sffamily\bfseries, text=ink!70, anchor=south west, inner sep=1pt},
+  rule/.style={font=\scriptsize\sffamily\bfseries, text=accent},
+  lab/.style={font=\scriptsize\sffamily, text=ink!75, fill=white, inner sep=1pt},
+}

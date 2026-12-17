@@ -1,0 +1,14 @@
+# Running the notebook against Supabase (no heavy compute)
+pandas
+numpy
+matplotlib
+scikit-learn
+psycopg[binary]
+pgvector
+python-dotenv
+ipykernel
+
+# Only needed with RECOMPUTE = True (or when Supabase has no stored results yet)
+# sentence-transformers   # embeddings (pulls in torch)
+# umap-learn              # clustering projection + map coordinates
+# httpx                   # talks to a local Ollama for cluster names

@@ -1,0 +1,5 @@
+pause,servers,pages,blocked,avg_pages_before_block,min_pages,max_pages
+0.1,5,903,2,360.0,350,370
+0.2,14,5569,12,464.0,56,1945
+0.3,2,133,1,133.0,133,133
+0.4,1,0,0,,,

@@ -1,0 +1,177 @@
+{
+ "0": {
+  "name": "Real Estate Development & Services",
+  "description": "Companies involved in real estate development and related services.",
+  "business_model": "B2B, B2C",
+  "offer_class": "B",
+  "coherence": 4
+ },
+ "1": {
+  "name": "Ukrainian Financial Services Cluster",
+  "description": "A cluster of Ukrainian financial institutions offering a range of banking and investment services.",
+  "business_model": "B2C, B2B",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "2": {
+  "name": "Legal Services Cluster",
+  "description": "Companies offering legal services including corporate law, civil law, and dispute resolution.",
+  "business_model": "B2B, B2C",
+  "offer_class": "D",
+  "coherence": 5
+ },
+ "3": {
+  "name": "Ukrainian Dental Clinics",
+  "description": "Provide a wide range of dental services for adults and children.",
+  "business_model": "B2C",
+  "offer_class": "A",
+  "coherence": 5
+ },
+ "4": {
+  "name": "Healthcare Providers",
+  "description": "Provide a wide range of medical services including diagnostics, treatments, and preventive care.",
+  "business_model": "B2C",
+  "offer_class": "A",
+  "coherence": 5
+ },
+ "5": {
+  "name": "Ukrainian Wholesale and Industrial Companies",
+  "description": "Companies involved in wholesale trade and industrial goods.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 5
+ },
+ "6": {
+  "name": "Ukrainian Telecom Providers",
+  "description": "Companies offering telecommunications services such as internet, phone, and cable TV.",
+  "business_model": "B2C, B2B",
+  "offer_class": "C",
+  "coherence": 5
+ },
+ "7": {
+  "name": "Agricultural Machinery and Supplies",
+  "description": "Companies involved in manufacturing, trading, and providing agricultural machinery and supplies.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 5
+ },
+ "8": {
+  "name": "Public Services and Media",
+  "description": "Companies involved in public services, media, and non-profit activities.",
+  "business_model": "mixed",
+  "offer_class": "D",
+  "coherence": 4
+ },
+ "9": {
+  "name": "Water Utilities",
+  "description": "Companies providing water supply and sewage services.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "10": {
+  "name": "Health Clinics & Centers",
+  "description": "Provide a wide range of medical services for individuals and families.",
+  "business_model": "B2C",
+  "offer_class": "A",
+  "coherence": 5
+ },
+ "11": {
+  "name": "Food and Beverage Manufacturers",
+  "description": "Companies involved in food and beverage production.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "12": {
+  "name": "Retail and Wholesale",
+  "description": "Companies involved in retail and wholesale trade of various goods.",
+  "business_model": "B2C, B2B, mixed",
+  "offer_class": "B (shops, catalogs, marketplaces), C (B2B sellers: manufacturing, wholesale, industrial)",
+  "coherence": 4
+ },
+ "13": {
+  "name": "Pharmaceutical Manufacturers and Wholesalers",
+  "description": "Companies involved in manufacturing and wholesaling pharmaceutical products.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 5
+ },
+ "14": {
+  "name": "Energy Providers & Services",
+  "description": "Companies involved in energy trading and distribution services.",
+  "business_model": "B2B, B2C",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "15": {
+  "name": "IT and Business Solutions",
+  "description": "Companies offering IT solutions for business process optimization.",
+  "business_model": "B2B",
+  "offer_class": "D",
+  "coherence": 4
+ },
+ "16": {
+  "name": "Ukrainian Manufacturing B2B",
+  "description": "Companies involved in manufacturing and supplying industrial goods and services.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "17": {
+  "name": "Ukrainian Manufacturing Cluster",
+  "description": "Companies involved in manufacturing various building and industrial materials.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "18": {
+  "name": "Logistics and Automotive Supply",
+  "description": "Companies involved in logistics, automotive parts supply, and transportation services.",
+  "business_model": "B2B, B2C",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "19": {
+  "name": "Ukrainian B2B Wholesalers and Service Providers",
+  "description": "Companies offering a range of services and products in various industries.",
+  "business_model": "mixed",
+  "offer_class": "C",
+  "coherence": 3
+ },
+ "20": {
+  "name": "Ukrainian Tourism and Hospitality",
+  "description": "Companies offering tourism services, childcare, and hospitality.",
+  "business_model": "B2C",
+  "offer_class": "A",
+  "coherence": 4
+ },
+ "21": {
+  "name": "Ukrainian Wholesale and Manufacturing",
+  "description": "Companies involved in wholesale trade and manufacturing across various sectors.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 4
+ },
+ "22": {
+  "name": "Insurance Services",
+  "description": "Provide various insurance services including auto, health, travel, and property.",
+  "business_model": "B2C, B2B",
+  "offer_class": "D",
+  "coherence": 4
+ },
+ "23": {
+  "name": "Gas and Energy Sector",
+  "description": "Companies involved in natural gas extraction, trading, distribution, and related services.",
+  "business_model": "B2B",
+  "offer_class": "C",
+  "coherence": 5
+ },
+ "24": {
+  "name": "Ukrainian Educational Institutions",
+  "description": "A cluster of Ukrainian educational institutions offering various levels and types of education.",
+  "business_model": "B2C",
+  "offer_class": "B",
+  "coherence": 4
+ }
+}

@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[box] (g1) at (2.0,0)     {Directory: wholesaler, 150 staff, since 1992, recipient is the director};
+  \node[box] (g2) at (2.0,-1.25) {Their text: director and managers prepare offers and delivery terms};
+  \node[box] (g4) at (2.0,-3.75) {Site language flag: Russian};
+  \node[box] (g3) at (2.0,-5.0)  {Their text: selection by drawing or analogue; catalogue with filters};
+  \node[dec] (h1) at (7.55,0)     {Offer = b2b niche: commercial offers (КП) from the price list in a minute \hfill{\textcolor{accent}{\textbf{R15}}}};
+  \node[dec] (h2) at (7.55,-1.25) {Fact quoted from their own text \hfill{\textcolor{accent}{\textbf{R14}}}};
+  \node[dec] (h3) at (7.55,-2.5)  {Question: how long one offer takes \hfill{\textcolor{accent}{\textbf{R16}}}};
+  \node[dec] (h4) at (7.55,-3.75) {Write in Ukrainian anyway \hfill{\textcolor{accent}{\textbf{R18}}}};
+  \node[dec] (h5) at (7.55,-5.0)  {Follow-up: stock and analogue questions; technical ones to a specialist \hfill{\textcolor{accent}{\textbf{R22}}}};
+  \node[dec] (h6) at (7.55,-6.25) {Close: other b2b tasks, reports and overdue payments \hfill{\textcolor{accent}{\textbf{R22}}}};
+  \node[mail] (k1) at (13.35,-1.875) {\textbf{Email 1}, day 0\\58 words, no link};
+  \node[mail] (k2) at (13.35,-5.0)   {\textbf{Email 2}, day 3\\45 words, one link};
+  \node[mail] (k3) at (13.35,-6.6)   {\textbf{Email 3}, day 8\\32 words, closes and asks};
+  \draw[arr] (g1) -- (h1); \draw[arr] (g2) -- (h2); \draw[arr] (g4) -- (h4); \draw[arr] (g3) -- (h5);
+  \foreach \d in {h1,h2,h3,h4} \draw[arr] (\d.east) -- (k1.west);
+  \draw[arr] (h5) -- (k2); \draw[arr] (h6.east) -- (k3.west);
+  \draw[arr] (k1) -- (k2); \draw[arr] (k2) -- (k3);
+  \begin{scope}[on background layer]
+    \node[grp, fit=(g1)(g3)] (x1) {}; \node[grplabel] at (x1.north west) {INPUTS};
+    \node[grp, fit=(h1)(h6)] (x2) {}; \node[grplabel] at (x2.north west) {DECISIONS (§2 RULE)};
+    \node[grp, fit=(k1)(k3)] (x3) {}; \node[grplabel] at (x3.north west) {EMAILS};
+  \end{scope}
+\end{tikzpicture}
+\caption{Diagram D3. B2B wholesale, Halpidshypnyk trading house (record 7756).}
+\end{figure}
